@@ -1,15 +1,26 @@
-name: My First CI Pipeline
+
+name: Build and Package Website
 
 on:
   push:
+  pull_request:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Run pipeline
-        run: echo "My first CI pipeline is working!"
+      - name: Create build directory
+        run: mkdir dist
+
+      - name: Copy website files
+        run: cp index.html dist/
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-build
+          path: dist/
